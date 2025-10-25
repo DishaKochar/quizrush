@@ -1,0 +1,67 @@
+<div class="welcome-container">
+  <div class="welcome-card">
+    <div class="card-header">
+      <h1>🎯 QuizRush</h1>
+      <p class="subtitle">Challenge Your Knowledge!</p>
+    </div>
+
+    <form class="welcome-form" (ngSubmit)="goToQuiz()" #playerForm>
+      <div class="form-group">
+        <label for="playerId">
+          <span class="icon">👤</span>
+          Player ID
+        </label>
+        <input 
+          id="playerId"
+          type="text"
+          [(ngModel)]="playerId" 
+          [ngModelOptions]="{standalone: true}" 
+          placeholder="Enter your unique ID"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="playerName">
+          <span class="icon">✏️</span>
+          Player Name
+        </label>
+        <input 
+          id="playerName"
+          type="text"
+          [(ngModel)]="playerName" 
+          [ngModelOptions]="{standalone: true}" 
+          placeholder="Enter your name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="quizId">
+          <span class="icon">🎮</span>
+          Quiz ID
+        </label>
+        <input 
+          id="quizId"
+          type="number" 
+          [(ngModel)]="quizId" 
+          [ngModelOptions]="{standalone: true}" 
+          placeholder="Enter quiz code"
+          required>
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn-primary"
+        [disabled]="!playerForm.checkValidity()"
+        [class.disabled]="!playerForm.checkValidity()">
+        <span>Start Quiz</span>
+        <span class="arrow">→</span>
+      </button>
+    </form>
+
+    <div class="info-section">
+      <p>🏆 Compete with players worldwide</p>
+      <p>⚡ Real-time scoring</p>
+      <p>🎯 Test your knowledge</p>
+    </div>
+  </div>
+</div>

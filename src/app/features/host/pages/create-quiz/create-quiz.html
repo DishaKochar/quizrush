@@ -1,0 +1,52 @@
+<div class="host-container">
+  <div class="host-card">
+    <div class="header-section">
+      <h1>🎮 Host Dashboard</h1>
+      <p class="subtitle">Manage your quiz sessions</p>
+    </div>
+
+    <div class="actions-grid">
+      <div class="action-card create">
+        <div class="card-icon">✨</div>
+        <h3>Create New Quiz</h3>
+        <p>Start a new quiz session for players</p>
+        <button class="btn-create" (click)="createQuiz()">
+          <span>Create Quiz</span>
+          <span>+</span>
+        </button>
+      </div>
+
+      <div class="action-card activate">
+        <div class="card-icon">🚀</div>
+        <h3>Activate Quiz</h3>
+        <p>Enable players to start the quiz</p>
+        <div class="activate-form">
+          <input 
+            #quizIdInput 
+            type="number" 
+            min="1" 
+            placeholder="Enter Quiz ID"
+            required>
+          <button 
+            class="btn-activate" 
+            (click)="activateQuiz(quizIdInput.valueAsNumber)">
+            <span>Activate</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      <div class="info-icon">💡</div>
+      <div>
+        <h4>How it works</h4>
+        <p>1. Create a quiz to get a unique Quiz ID</p>
+        <p>2. Share the Quiz ID with players</p>
+        <p>3. Activate the quiz when everyone is ready</p>
+      </div>
+    </div>
+  </div>
+
+  <app-leaderboard [showActions]="false"></app-leaderboard>
+</div>

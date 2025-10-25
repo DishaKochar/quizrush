@@ -1,0 +1,79 @@
+<div class="leaderboard-container">
+  <div class="leaderboard-card">
+    <div class="header-section">
+      <h1>🏆 Leaderboard</h1>
+      <p class="subtitle">Top performers of all time</p>
+    </div>
+
+    @if (sortedPlayers().length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon">📊</span>
+        <h3>No players yet</h3>
+        <p>Be the first to take the quiz!</p>
+      </div>
+    } @else {
+      <div class="podium">
+        @if (sortedPlayers().length >= 2 && sortedPlayers()[1]) {
+          <div class="podium-item second">
+            <div class="medal">🥈</div>
+            <div class="player-info">
+              <h3>{{sortedPlayers()[1].playerName}}</h3>
+              <p>{{sortedPlayers()[1].score}} points</p>
+            </div>
+            <div class="rank">2</div>
+          </div>
+        }
+
+        @if (sortedPlayers()[0]) {
+          <div class="podium-item first">
+            <div class="crown">👑</div>
+            <div class="medal">🥇</div>
+            <div class="player-info">
+              <h3>{{sortedPlayers()[0].playerName}}</h3>
+              <p>{{sortedPlayers()[0].score}} points</p>
+            </div>
+            <div class="rank">1</div>
+          </div>
+        }
+
+        @if (sortedPlayers().length >= 3 && sortedPlayers()[2]) {
+          <div class="podium-item third">
+            <div class="medal">🥉</div>
+            <div class="player-info">
+              <h3>{{sortedPlayers()[2].playerName}}</h3>
+              <p>{{sortedPlayers()[2].score}} points</p>
+            </div>
+            <div class="rank">3</div>
+          </div>
+        }
+      </div>
+
+      <div class="players-list">
+        <h2>All Players</h2>
+        @for (player of sortedPlayers(); track player.playerId; let i = $index) {
+          <div class="player-row" [class.highlight]="i < 3">
+            <div class="rank-badge" [class.top-three]="i < 3">
+              {{i + 1}}
+            </div>
+            <div class="player-details">
+              <h4>{{player.playerName}}</h4>
+              <span class="player-id">ID: {{player.playerId}}</span>
+            </div>
+            <div class="quiz-badge">Quiz #{{player.quizId}}</div>
+            <div class="score-badge">
+              <span class="score-number">{{player.score}}</span>
+              <span class="score-label">pts</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (showActions) {
+      <button class="btn-action" (click)="router.navigate(['/player/welcome'])">
+        <span>🎮</span>
+        <span>Take Another Quiz</span>
+      </button>
+    }
+  </div>
+</div>

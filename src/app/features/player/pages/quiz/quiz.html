@@ -1,0 +1,119 @@
+<div class="quiz-container">
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading your quiz...</p>
+    </div>
+  }
+  @else if (!isQuizActive()) {
+    <div class="waiting-state">
+      <div class="waiting-icon">⏳</div>
+      <h2>Waiting for Host</h2>
+      <p>The quiz hasn't been activated yet.</p>
+      <p class="small">Please wait for the host to start the quiz</p>
+    </div>
+  }
+  @else {
+    @if (!isStarted()) {
+      <div class="start-screen">
+        <div class="start-card">
+          <h1>🎯 Ready to Begin?</h1>
+          <div class="quiz-info">
+            <div class="info-item">
+              <span class="info-icon">📝</span>
+              <div>
+                <h3>{{quiz()!.questions.length}} Questions</h3>
+                <p>Test your knowledge</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">⏱️</span>
+              <div>
+                <h3>No Time Limit</h3>
+                <p>Take your time</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">🏆</span>
+              <div>
+                <h3>Compete & Win</h3>
+                <p>Top the leaderboard</p>
+              </div>
+            </div>
+          </div>
+          <button class="btn-start" (click)="startQuiz()">
+            <span>Start Quiz</span>
+            <span class="icon">🚀</span>
+          </button>
+        </div>
+      </div>
+    }
+    @else {
+      <div class="quiz-content">
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="(currentQuestionIndex() + 1) / quiz()!.questions.length * 100"></div>
+          </div>
+          <span class="progress-text">Question {{ currentQuestionIndex() + 1 }} of {{ quiz()!.questions.length }}</span>
+        </div>
+
+        <div class="question-card">
+          <h2 class="question-title">{{ currentQuestion().question }}</h2>
+
+          <div class="options-container">
+            @for (option of currentQuestion().options; track option; let i = $index) {
+              <div class="option-wrapper">
+                <input 
+                  type="radio" 
+                  [id]="'option-' + i"
+                  name="answer" 
+                  [value]="option"
+                  [checked]="quizService.selectedAnswers()[currentQuestion().id] === option"
+                  (change)="selectAnswer(option)" />
+                <label 
+                  [for]="'option-' + i"
+                  class="option-label"
+                  [class.selected]="quizService.selectedAnswers()[currentQuestion().id] === option">
+                  <span class="option-letter">{{ ['A', 'B', 'C', 'D'][i] }}</span>
+                  <span class="option-text">{{ option }}</span>
+                  <span class="checkmark">✓</span>
+                </label>
+              </div>
+            } @empty {
+              <div class="no-options">No options available</div>
+            }
+          </div>
+
+          <div class="navigation-buttons">
+            @if (currentQuestionIndex() > 0) {
+              <button class="btn-secondary" (click)="prevQuestion()">
+                <span>←</span>
+                <span>Previous</span>
+              </button>
+            }
+
+            <div class="spacer"></div>
+
+            @if (currentQuestionIndex() < quiz()!.questions.length - 1) {
+              <button 
+                class="btn-primary" 
+                (click)="nextQuestion()"
+                [disabled]="!quizService.selectedAnswers()[currentQuestion().id]">
+                <span>Next</span>
+                <span>→</span>
+              </button>
+            } @else {
+              <button 
+                class="btn-submit" 
+                (click)="submitQuiz()"
+                [disabled]="!quizService.selectedAnswers()[currentQuestion().id]">
+                <span>Submit Quiz</span>
+                <span>🏁</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>
